@@ -1,0 +1,327 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; color: #1f7c1a; -webkit-text-stroke: #1f7c1a; background-color: #f5f5f5}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; -webkit-text-stroke: #000000; background-color: #f5f5f5; min-height: 14.0px}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; -webkit-text-stroke: #000000; background-color: #f5f5f5}
+    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; color: #8c00ec; -webkit-text-stroke: #8c00ec; background-color: #f5f5f5}
+    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; color: #3b3b3b; -webkit-text-stroke: #3b3b3b}
+    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; color: #0000ff; -webkit-text-stroke: #0000ff; background-color: #f5f5f5}
+    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Courier; -webkit-text-stroke: #000000}
+    p.p10 {margin: 0.0px 0.0px 0.0px 0.0px; font: 9.6px Arial; color: #747474; -webkit-text-stroke: #747474}
+    li.li2 {margin: 0.0px 0.0px 7.0px 0.0px; font: 12.0px Arial; color: #0747c3; -webkit-text-stroke: #0747c3}
+    span.s1 {font-kerning: none}
+    span.s2 {-webkit-text-stroke: 0px #000000}
+    span.s3 {font-kerning: none; color: #000000; -webkit-text-stroke: 0px #000000}
+    span.s4 {font-kerning: none; color: #1f7c1a; -webkit-text-stroke: 0px #1f7c1a}
+    span.s5 {font-kerning: none; color: #0000ff; -webkit-text-stroke: 0px #0000ff}
+    span.s6 {font-kerning: none; color: #8c00ec; -webkit-text-stroke: 0px #8c00ec}
+    span.s7 {font-kerning: none; background-color: #f5f5f5}
+    span.s8 {font-kerning: none; color: #8c00ec; background-color: #f5f5f5; -webkit-text-stroke: 0px #8c00ec}
+    span.s9 {font: 9.6px Arial; font-kerning: none; -webkit-text-stroke: 0px #747474}
+    ul.ul1 {list-style-type: square}
+  </style>
+</head>
+<body>
+<h2 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 14.4px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>Contents</b></span></h2>
+<ul class="ul1">
+  <li class="li2"><span class="s2"></span><span class="s1">System Parameters</span></li>
+  <li class="li2"><span class="s2"></span><span class="s1">Time setup</span></li>
+  <li class="li2"><span class="s2"></span><span class="s1">ANALYTICAL SOLUTION</span></li>
+  <li class="li2"><span class="s2"></span><span class="s1">EULER METHOD</span></li>
+  <li class="li2"><span class="s2"></span><span class="s1">RUNGE-KUTTA 4 (RK4)</span></li>
+  <li class="li2"><span class="s2"></span><span class="s1">ODE45</span></li>
+</ul>
+<h2 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 14.4px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>System Parameters</b></span></h2>
+<p class="p3"><span class="s3">m = 400;<span class="Apple-converted-space">        </span></span><span class="s1">% Sprung mass (kg)</span></p>
+<p class="p3"><span class="s3">k = 15000;<span class="Apple-converted-space">      </span></span><span class="s1">% Spring stiffness (N/m)</span></p>
+<p class="p3"><span class="s3">c = 2000; <span class="Apple-converted-space">      </span></span><span class="s1">% Damping coefficient (N·s/m)</span></p>
+<p class="p3"><span class="s3">x0 = 0.05;<span class="Apple-converted-space">      </span></span><span class="s1">% Initial displacement (m)</span></p>
+<p class="p3"><span class="s3">v0 = 0; <span class="Apple-converted-space">        </span></span><span class="s1">% Initial velocity (m/s)</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">% Derived quantities</span></p>
+<p class="p5"><span class="s1">wn <span class="Apple-converted-space">  </span>= sqrt(k / m);<span class="Apple-converted-space">                  </span></span><span class="s4">% Natural frequency (rad/s)</span></p>
+<p class="p5"><span class="s1">zeta = c / (2 * sqrt(k * m));<span class="Apple-converted-space">        </span></span><span class="s4">% Damping ratio</span></p>
+<p class="p5"><span class="s1">wd <span class="Apple-converted-space">  </span>= wn * sqrt(1 - zeta^2);<span class="Apple-converted-space">        </span></span><span class="s4">% Damped natural frequency (rad/s)</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p6"><span class="s3">fprintf(</span><span class="s1">'Natural frequency<span class="Apple-converted-space">    </span>wn <span class="Apple-converted-space">  </span>= %.4f rad/s\n'</span><span class="s3">, wn);</span></p>
+<p class="p6"><span class="s3">fprintf(</span><span class="s1">'Damping ratio<span class="Apple-converted-space">        </span>zeta = %.4f\n'</span><span class="s3">, zeta);</span></p>
+<p class="p6"><span class="s3">fprintf(</span><span class="s1">'Damped frequency <span class="Apple-converted-space">    </span>wd <span class="Apple-converted-space">  </span>= %.4f rad/s\n'</span><span class="s3">, wd);</span></p>
+<p class="p7"><span class="s1">Natural frequency<span class="Apple-converted-space">    </span>wn <span class="Apple-converted-space">  </span>= 6.1237 rad/s</span></p>
+<p class="p7"><span class="s1">Damping ratio<span class="Apple-converted-space">        </span>zeta = 0.4082</span></p>
+<p class="p7"><span class="s1">Damped frequency <span class="Apple-converted-space">    </span>wd <span class="Apple-converted-space">  </span>= 5.5902 rad/s</span></p>
+<h2 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 14.4px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>Time setup</b></span></h2>
+<p class="p5"><span class="s1">dt <span class="Apple-converted-space">  </span>= 0.001; <span class="Apple-converted-space">          </span></span><span class="s4">% Time step (s)</span></p>
+<p class="p3"><span class="s3">tEnd = 5; <span class="Apple-converted-space">              </span></span><span class="s1">% Simulation end time (s)</span></p>
+<p class="p5"><span class="s1">t<span class="Apple-converted-space">    </span>= (0:dt:tEnd)';<span class="Apple-converted-space">    </span></span><span class="s4">% Time vector</span></p>
+<p class="p5"><span class="s1">N<span class="Apple-converted-space">    </span>= length(t);</span></p>
+<h2 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 14.4px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>ANALYTICAL SOLUTION</b></span></h2>
+<p class="p5"><span class="s1">A = x0;</span></p>
+<p class="p5"><span class="s1">B = (v0 + zeta * wn * x0) / wd;</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s1">x_ana = exp(-zeta * wn * t) .* (A * cos(wd * t) + B * sin(wd * t));</span></p>
+<p class="p3"><span class="s3">v_ana = gradient(x_ana, dt); <span class="Apple-converted-space">  </span></span><span class="s1">% Velocity via numerical differentiation</span></p>
+<h2 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 14.4px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>EULER METHOD</b></span></h2>
+<p class="p5"><span class="s1">x_eul = zeros(N, 1);</span></p>
+<p class="p5"><span class="s1">v_eul = zeros(N, 1);</span></p>
+<p class="p5"><span class="s1">x_eul(1) = x0;</span></p>
+<p class="p5"><span class="s1">v_eul(1) = v0;</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s5">for</span><span class="s1"> i = 1:N-1</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>ax<span class="Apple-converted-space">          </span>= -wn^2 * x_eul(i) - 2*zeta*wn * v_eul(i);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>x_eul(i+1) = x_eul(i) + dt * v_eul(i);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>v_eul(i+1) = v_eul(i) + dt * ax;</span></p>
+<p class="p8"><span class="s1">end</span></p>
+<h2 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 14.4px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>RUNGE-KUTTA 4 (RK4)</b></span></h2>
+<p class="p5"><span class="s1">x_rk4 = zeros(N, 1);</span></p>
+<p class="p5"><span class="s1">v_rk4 = zeros(N, 1);</span></p>
+<p class="p5"><span class="s1">x_rk4(1) = x0;</span></p>
+<p class="p5"><span class="s1">v_rk4(1) = v0;</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s1">f = @(xi, vi) -wn^2 * xi - 2*zeta*wn * vi;</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s5">for</span><span class="s1"> i = 1:N-1</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>k1x = v_rk4(i);<span class="Apple-converted-space">              </span>k1v = f(x_rk4(i), v_rk4(i));</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>k2x = v_rk4(i)+0.5*dt*k1v;<span class="Apple-converted-space">  </span>k2v = f(x_rk4(i)+0.5*dt*k1x, v_rk4(i)+0.5*dt*k1v);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>k3x = v_rk4(i)+0.5*dt*k2v;<span class="Apple-converted-space">  </span>k3v = f(x_rk4(i)+0.5*dt*k2x, v_rk4(i)+0.5*dt*k2v);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>k4x = v_rk4(i)+dt*k3v;<span class="Apple-converted-space">      </span>k4v = f(x_rk4(i)+dt*k3x, <span class="Apple-converted-space">    </span>v_rk4(i)+dt*k3v);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>x_rk4(i+1) = x_rk4(i) + (dt/6)*(k1x + 2*k2x + 2*k3x + k4x);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>v_rk4(i+1) = v_rk4(i) + (dt/6)*(k1v + 2*k2v + 2*k3v + k4v);</span></p>
+<p class="p8"><span class="s1">end</span></p>
+<h2 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 14.4px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>ODE45</b></span></h2>
+<p class="p5"><span class="s1">odefun<span class="Apple-converted-space">        </span>= @(t, s) [s(2); -wn^2*s(1) - 2*zeta*wn*s(2)];</span></p>
+<p class="p5"><span class="s1">[t45, x_ode]<span class="Apple-converted-space">  </span>= ode45(odefun, [0 tEnd], [x0; v0]);</span></p>
+<p class="p5"><span class="s1">x_ode45 <span class="Apple-converted-space">      </span>= interp1(t45, x_ode(:,1), t); <span class="Apple-converted-space">  </span></span><span class="s4">% Interpolate to match dt grid</span></p>
+<p class="p5"><span class="s1">v_ode45 <span class="Apple-converted-space">      </span>= interp1(t45, x_ode(:,2), t);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 1 — PLOT 1: Displacement vs Time</span></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L1 — Displacement vs Time'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 900 500]);</span></p>
+<p class="p5"><span class="s1">plot(t, x_ana * 100,<span class="Apple-converted-space">  </span></span><span class="s6">'k-'</span><span class="s1">,<span class="Apple-converted-space">  </span></span><span class="s6">'LineWidth'</span><span class="s1">, 2.0); hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">plot(t, x_eul * 100,<span class="Apple-converted-space">  </span></span><span class="s6">'r--'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.5);</span></p>
+<p class="p5"><span class="s1">plot(t, x_rk4 * 100,<span class="Apple-converted-space">  </span></span><span class="s6">'g-'</span><span class="s1">,<span class="Apple-converted-space">  </span></span><span class="s6">'LineWidth'</span><span class="s1">, 1.5);</span></p>
+<p class="p5"><span class="s1">plot(t, x_ode45 * 100,</span><span class="s6">'b:'</span><span class="s1">,<span class="Apple-converted-space">  </span></span><span class="s6">'LineWidth'</span><span class="s1">, 2.0);</span></p>
+<p class="p5"><span class="s1">yline(0, </span><span class="s6">'k--'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 0.8, </span><span class="s6">'Alpha'</span><span class="s1">, 0.4);</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">xlabel(</span><span class="s1">'Time (s)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">ylabel(</span><span class="s1">'Displacement (m)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">title(sprintf(</span><span class="s1">'Displacement vs Time<span class="Apple-converted-space">  </span>|<span class="Apple-converted-space">  </span>\\zeta = %.3f<span class="Apple-converted-space">  </span>|<span class="Apple-converted-space">  </span>\\omega_n = %.2f rad/s'</span><span class="s3">, zeta, wn));</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Analytical'</span><span class="s3">, </span><span class="s1">'Euler'</span><span class="s3">, </span><span class="s1">'RK4'</span><span class="s3">, </span><span class="s1">'ode45'</span><span class="s3">, </span><span class="s1">'Location'</span><span class="s3">, </span><span class="s1">'northeast'</span><span class="s3">);</span></p>
+<p class="p5"><span class="s1">grid </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">set(gca, </span><span class="s6">'FontSize'</span><span class="s1">, 11);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 1 — PLOT 2: Velocity vs Time</span></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L1 — Velocity vs Time'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 900 500]);</span></p>
+<p class="p5"><span class="s1">plot(t, v_ana, <span class="Apple-converted-space">  </span></span><span class="s6">'k-'</span><span class="s1">,<span class="Apple-converted-space">  </span></span><span class="s6">'LineWidth'</span><span class="s1">, 2.0); hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">plot(t, v_ode45, </span><span class="s6">'b:'</span><span class="s1">,<span class="Apple-converted-space">  </span></span><span class="s6">'LineWidth'</span><span class="s1">, 2.0);</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">xlabel(</span><span class="s1">'Time (s)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">ylabel(</span><span class="s1">'Velocity (m/s)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">title(</span><span class="s1">'Velocity vs Time<span class="Apple-converted-space">  </span>|<span class="Apple-converted-space">  </span>Analytical and ode45'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Analytical'</span><span class="s3">, </span><span class="s1">'ode45'</span><span class="s3">, </span><span class="s1">'Location'</span><span class="s3">, </span><span class="s1">'northeast'</span><span class="s3">);</span></p>
+<p class="p5"><span class="s1">grid </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">set(gca, </span><span class="s6">'FontSize'</span><span class="s1">, 11);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 1 — PLOT 3: Analytical vs Numerical Comparison</span></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L1 — Analytical vs Numerical'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 900 500]);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s1">subplot(3,1,1);</span></p>
+<p class="p5"><span class="s1">plot(t, x_ana * 100, </span><span class="s6">'k-'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.8); hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">plot(t, x_eul * 100, </span><span class="s6">'r--'</span><span class="s1">,</span><span class="s6">'LineWidth'</span><span class="s1">, 1.4); hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">ylabel(</span><span class="s1">'x (cm)'</span><span class="s3">); title(</span><span class="s1">'Euler vs Analytical'</span><span class="s3">); grid </span><span class="s1">on</span><span class="s3">;</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Analytical'</span><span class="s3">,</span><span class="s1">'Euler'</span><span class="s3">); set(gca, </span><span class="s1">'FontSize'</span><span class="s3">, 10);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s1">subplot(3,1,2);</span></p>
+<p class="p5"><span class="s1">plot(t, x_ana * 100, </span><span class="s6">'k-'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.8); hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">plot(t, x_rk4 * 100, </span><span class="s6">'g-'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.4); hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">ylabel(</span><span class="s1">'x (cm)'</span><span class="s3">); title(</span><span class="s1">'RK4 vs Analytical'</span><span class="s3">); grid </span><span class="s1">on</span><span class="s3">;</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Analytical'</span><span class="s3">,</span><span class="s1">'RK4'</span><span class="s3">); set(gca, </span><span class="s1">'FontSize'</span><span class="s3">, 10);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s1">subplot(3,1,3);</span></p>
+<p class="p5"><span class="s1">plot(t, x_ana * 100, <span class="Apple-converted-space">  </span></span><span class="s6">'k-'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.8); hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">plot(t, x_ode45 * 100, </span><span class="s6">'b:'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.8); hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">ylabel(</span><span class="s6">'x (cm)'</span><span class="s1">); xlabel(</span><span class="s6">'Time (s)'</span><span class="s1">);</span></p>
+<p class="p6"><span class="s3">title(</span><span class="s1">'ode45 vs Analytical'</span><span class="s3">); grid </span><span class="s1">on</span><span class="s3">;</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Analytical'</span><span class="s3">,</span><span class="s1">'ode45'</span><span class="s3">); set(gca, </span><span class="s1">'FontSize'</span><span class="s3">, 10);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p6"><span class="s3">sgtitle(</span><span class="s1">'Analytical vs Numerical Comparison'</span><span class="s3">, </span><span class="s1">'FontSize'</span><span class="s3">, 13, </span><span class="s1">'FontWeight'</span><span class="s3">, </span><span class="s1">'bold'</span><span class="s3">);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 2 — PLOT 4: Error Plots</span></p>
+<p class="p5"><span class="s1">err_eul<span class="Apple-converted-space">  </span>= abs(x_eul<span class="Apple-converted-space">  </span>- x_ana);</span></p>
+<p class="p5"><span class="s1">err_rk4<span class="Apple-converted-space">  </span>= abs(x_rk4<span class="Apple-converted-space">  </span>- x_ana);</span></p>
+<p class="p5"><span class="s1">err_ode<span class="Apple-converted-space">  </span>= abs(x_ode45 - x_ana);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L2 — Error Plots'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 900 500]);</span></p>
+<p class="p5"><span class="s1">plot(t, err_eul * 1000, </span><span class="s6">'r-'</span><span class="s1">,<span class="Apple-converted-space">  </span></span><span class="s6">'LineWidth'</span><span class="s1">, 1.5); hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">plot(t, err_rk4 * 1000, </span><span class="s6">'g-'</span><span class="s1">,<span class="Apple-converted-space">  </span></span><span class="s6">'LineWidth'</span><span class="s1">, 1.5);</span></p>
+<p class="p5"><span class="s1">plot(t, err_ode * 1000, </span><span class="s6">'b--'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.5);</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">xlabel(</span><span class="s1">'Time (s)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">ylabel(</span><span class="s1">'Absolute Error (mm)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">title(sprintf(</span><span class="s1">'Absolute Error vs Time<span class="Apple-converted-space">  </span>|<span class="Apple-converted-space">  </span>dt = %.3f s'</span><span class="s3">, dt));</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Euler'</span><span class="s3">,</span><span class="s1">'RK4'</span><span class="s3">,</span><span class="s1">'ode45'</span><span class="s3">,</span><span class="s1">'Location'</span><span class="s3">,</span><span class="s1">'northeast'</span><span class="s3">);</span></p>
+<p class="p5"><span class="s1">grid </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">set(gca, </span><span class="s6">'FontSize'</span><span class="s1">, 11);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 2 — PLOT 5: Stability Analysis (effect of Euler step size)</span></p>
+<p class="p5"><span class="s1">step_sizes = [0.1, 0.05, 0.01, 0.001];</span></p>
+<p class="p5"><span class="s1">colors <span class="Apple-converted-space">    </span>= {</span><span class="s6">'r'</span><span class="s1">, </span><span class="s6">'m'</span><span class="s1">, </span><span class="s6">'b'</span><span class="s1">, </span><span class="s6">'k'</span><span class="s1">};</span></p>
+<p class="p5"><span class="s1">t_ref<span class="Apple-converted-space">      </span>= (0:0.001:tEnd)';</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L2 — Euler Stability'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 900 500]);</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s5">for</span><span class="s1"> s = 1:length(step_sizes)</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>h <span class="Apple-converted-space">  </span>= step_sizes(s);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>t_s = (0:h:tEnd)';</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>N_s = length(t_s);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>x_s = zeros(N_s,1);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>v_s = zeros(N_s,1);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>x_s(1) = x0; v_s(1) = v0;</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">for</span><span class="s1"> i = 1:N_s-1</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>ax<span class="Apple-converted-space">      </span>= -wn^2*x_s(i) - 2*zeta*wn*v_s(i);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>x_s(i+1)= x_s(i) + h*v_s(i);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>v_s(i+1)= v_s(i) + h*ax;</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">end</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>plot(t_s, x_s*100, colors{s}, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.4, </span><span class="s5">...</span></p>
+<p class="p6"><span class="s3"><span class="Apple-converted-space">         </span></span><span class="s1">'DisplayName'</span><span class="s3">, sprintf(</span><span class="s1">'Euler h = %.3f s'</span><span class="s3">, h));</span></p>
+<p class="p8"><span class="s1">end</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">% Overlay analytical</span></p>
+<p class="p5"><span class="s1">A_ref = x0; B_ref = (v0 + zeta*wn*x0)/wd;</span></p>
+<p class="p5"><span class="s1">x_ref = exp(-zeta*wn*t_ref).*(A_ref*cos(wd*t_ref)+B_ref*sin(wd*t_ref));</span></p>
+<p class="p6"><span class="s3">plot(t_ref, x_ref*100, </span><span class="s1">'k--'</span><span class="s3">, </span><span class="s1">'LineWidth'</span><span class="s3">, 2.0, </span><span class="s1">'DisplayName'</span><span class="s3">, </span><span class="s1">'Analytical'</span><span class="s3">);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">xlabel(</span><span class="s1">'Time (s)'</span><span class="s3">); ylabel(</span><span class="s1">'Displacement (m)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">title(</span><span class="s1">'Euler Method Stability — Effect of Step Size h'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Location'</span><span class="s3">,</span><span class="s1">'northeast'</span><span class="s3">); grid </span><span class="s1">on</span><span class="s3">;</span></p>
+<p class="p5"><span class="s1">set(gca, </span><span class="s6">'FontSize'</span><span class="s1">, 11);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 2 — PLOT 6: Phase Portrait</span></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L2 — Phase Portrait'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 700 600]);</span></p>
+<p class="p5"><span class="s1">plot(x_ana * 100, v_ana, </span><span class="s6">'k-'</span><span class="s1">, </span><span class="s6">'LineWidth'</span><span class="s1">, 2.0); hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">plot(x_ana(1)*100, v_ana(1), </span><span class="s6">'go'</span><span class="s1">, </span><span class="s6">'MarkerSize'</span><span class="s1">, 10, </span><span class="s5">...</span></p>
+<p class="p6"><span class="s3"><span class="Apple-converted-space">     </span></span><span class="s1">'MarkerFaceColor'</span><span class="s3">, </span><span class="s1">'g'</span><span class="s3">, </span><span class="s1">'DisplayName'</span><span class="s3">, </span><span class="s1">'Start'</span><span class="s3">);</span></p>
+<p class="p5"><span class="s1">plot(x_ana(end)*100, v_ana(end), </span><span class="s6">'rs'</span><span class="s1">, </span><span class="s6">'MarkerSize'</span><span class="s1">, 10, </span><span class="s5">...</span></p>
+<p class="p6"><span class="s3"><span class="Apple-converted-space">     </span></span><span class="s1">'MarkerFaceColor'</span><span class="s3">, </span><span class="s1">'r'</span><span class="s3">, </span><span class="s1">'DisplayName'</span><span class="s3">, </span><span class="s1">'End'</span><span class="s3">);</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">xlabel(</span><span class="s1">'Displacement x(t)<span class="Apple-converted-space">  </span>(m)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">ylabel(</span><span class="s1">'Velocity \dot{x}(t)<span class="Apple-converted-space">  </span>(m/s)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">title(sprintf(</span><span class="s1">'Phase Portrait<span class="Apple-converted-space">  </span>|<span class="Apple-converted-space">  </span>\\zeta = %.3f (Underdamped)'</span><span class="s3">, zeta));</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Trajectory'</span><span class="s3">, </span><span class="s1">'Start'</span><span class="s3">, </span><span class="s1">'End'</span><span class="s3">, </span><span class="s1">'Location'</span><span class="s3">, </span><span class="s1">'northeast'</span><span class="s3">);</span></p>
+<p class="p5"><span class="s1">grid </span><span class="s6">on</span><span class="s1">; axis </span><span class="s6">equal</span><span class="s1">;</span></p>
+<p class="p5"><span class="s1">set(gca, </span><span class="s6">'FontSize'</span><span class="s1">, 11);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 2 — PLOT 7: Sensitivity — Damping Coefficient c</span></p>
+<p class="p5"><span class="s1">c_vals <span class="Apple-converted-space">  </span>= [500, 2000, 4899, 8000];</span></p>
+<p class="p6"><span class="s3">c_labels = {</span><span class="s1">'c = 500 (light)'</span><span class="s3">, </span><span class="s1">'c = 2000 (baseline)'</span><span class="s3">, </span><span class="s5">...</span></p>
+<p class="p6"><span class="s3"><span class="Apple-converted-space">            </span></span><span class="s1">'c = 4899 (critical)'</span><span class="s3">, </span><span class="s1">'c = 8000 (overdamped)'</span><span class="s3">};</span></p>
+<p class="p5"><span class="s1">colors_c = {</span><span class="s6">'b'</span><span class="s1">, </span><span class="s6">'k'</span><span class="s1">, </span><span class="s6">'g'</span><span class="s1">, </span><span class="s6">'r'</span><span class="s1">};</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L2 — Sensitivity: c'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 900 500]);</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s5">for</span><span class="s1"> i = 1:length(c_vals)</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>ci<span class="Apple-converted-space">    </span>= c_vals(i);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>zi<span class="Apple-converted-space">    </span>= ci / (2*sqrt(k*m));</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">if</span><span class="s1"> zi &lt; 1</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>wdi = wn*sqrt(1-zi^2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Ai<span class="Apple-converted-space">  </span>= x0;</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Bi<span class="Apple-converted-space">  </span>= (v0 + zi*wn*x0)/wdi;</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= exp(-zi*wn*t).*(Ai*cos(wdi*t)+Bi*sin(wdi*t));</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">elseif</span><span class="s1"> abs(zi-1) &lt; 0.01</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= (x0 + (v0+wn*x0)*t).*exp(-wn*t);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">else</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>r1<span class="Apple-converted-space">  </span>= -zi*wn + wn*sqrt(zi^2-1);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>r2<span class="Apple-converted-space">  </span>= -zi*wn - wn*sqrt(zi^2-1);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Ai<span class="Apple-converted-space">  </span>= (v0 - r2*x0)/(r1-r2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Bi<span class="Apple-converted-space">  </span>= (r1*x0 - v0)/(r1-r2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= Ai*exp(r1*t) + Bi*exp(r2*t);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">end</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>plot(t, xi*100, colors_c{i}, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.8, </span><span class="s6">'DisplayName'</span><span class="s1">, c_labels{i});</span></p>
+<p class="p8"><span class="s1">end</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">yline(0,</span><span class="s1">'k--'</span><span class="s3">,</span><span class="s1">'LineWidth'</span><span class="s3">,0.8,</span><span class="s1">'Alpha'</span><span class="s3">,0.4);</span></p>
+<p class="p6"><span class="s3">xlabel(</span><span class="s1">'Time (s)'</span><span class="s3">); ylabel(</span><span class="s1">'Displacement (cm)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">title(</span><span class="s1">'Parameter Sensitivity — Damping Coefficient c<span class="Apple-converted-space">  </span>(m=400, k=15000)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Location'</span><span class="s3">,</span><span class="s1">'northeast'</span><span class="s3">); grid </span><span class="s1">on</span><span class="s3">;</span></p>
+<p class="p5"><span class="s1">set(gca,</span><span class="s6">'FontSize'</span><span class="s1">,11);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 2 — PLOT 8: Sensitivity — Spring Stiffness k</span></p>
+<p class="p5"><span class="s1">k_vals <span class="Apple-converted-space">  </span>= [5000, 10000, 15000, 30000];</span></p>
+<p class="p6"><span class="s3">k_labels = {</span><span class="s1">'k = 5000'</span><span class="s3">, </span><span class="s1">'k = 10000'</span><span class="s3">, </span><span class="s1">'k = 15000 (baseline)'</span><span class="s3">, </span><span class="s1">'k = 30000'</span><span class="s3">};</span></p>
+<p class="p5"><span class="s1">colors_k = {</span><span class="s6">'b'</span><span class="s1">, </span><span class="s6">'m'</span><span class="s1">, </span><span class="s6">'k'</span><span class="s1">, </span><span class="s6">'r'</span><span class="s1">};</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L2 — Sensitivity: k'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 900 500]);</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s5">for</span><span class="s1"> i = 1:length(k_vals)</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>ki <span class="Apple-converted-space">  </span>= k_vals(i);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>wni<span class="Apple-converted-space">  </span>= sqrt(ki/m);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>zi <span class="Apple-converted-space">  </span>= c/(2*sqrt(ki*m));</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">if</span><span class="s1"> zi &lt; 1</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>wdi = wni*sqrt(1-zi^2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Ai<span class="Apple-converted-space">  </span>= x0;</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Bi<span class="Apple-converted-space">  </span>= (v0 + zi*wni*x0)/wdi;</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= exp(-zi*wni*t).*(Ai*cos(wdi*t)+Bi*sin(wdi*t));</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">elseif</span><span class="s1"> abs(zi-1) &lt; 0.01</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= (x0 + (v0+wni*x0)*t).*exp(-wni*t);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">else</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>r1<span class="Apple-converted-space">  </span>= -zi*wni + wni*sqrt(zi^2-1);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>r2<span class="Apple-converted-space">  </span>= -zi*wni - wni*sqrt(zi^2-1);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Ai<span class="Apple-converted-space">  </span>= (v0 - r2*x0)/(r1-r2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Bi<span class="Apple-converted-space">  </span>= (r1*x0 - v0)/(r1-r2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= Ai*exp(r1*t) + Bi*exp(r2*t);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">end</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>plot(t, xi*100, colors_k{i}, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.8, </span><span class="s6">'DisplayName'</span><span class="s1">, k_labels{i});</span></p>
+<p class="p8"><span class="s1">end</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">yline(0,</span><span class="s1">'k--'</span><span class="s3">,</span><span class="s1">'LineWidth'</span><span class="s3">,0.8,</span><span class="s1">'Alpha'</span><span class="s3">,0.4);</span></p>
+<p class="p6"><span class="s3">xlabel(</span><span class="s1">'Time (s)'</span><span class="s3">); ylabel(</span><span class="s1">'Displacement (cm)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">title(</span><span class="s1">'Parameter Sensitivity — Spring Stiffness k<span class="Apple-converted-space">  </span>(m=400, c=2000)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Location'</span><span class="s3">,</span><span class="s1">'northeast'</span><span class="s3">); grid </span><span class="s1">on</span><span class="s3">;</span></p>
+<p class="p5"><span class="s1">set(gca,</span><span class="s6">'FontSize'</span><span class="s1">,11);</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p3"><span class="s1">%<span class="Apple-converted-space">  </span>LEVEL 2 — PLOT 9: Sensitivity — Mass m</span></p>
+<p class="p5"><span class="s1">m_vals <span class="Apple-converted-space">  </span>= [200, 400, 700, 1000];</span></p>
+<p class="p6"><span class="s3">m_labels = {</span><span class="s1">'m = 200 kg'</span><span class="s3">, </span><span class="s1">'m = 400 kg (baseline)'</span><span class="s3">, </span><span class="s1">'m = 700 kg'</span><span class="s3">, </span><span class="s1">'m = 1000 kg'</span><span class="s3">};</span></p>
+<p class="p5"><span class="s1">colors_m = {</span><span class="s6">'b'</span><span class="s1">, </span><span class="s6">'k'</span><span class="s1">, </span><span class="s6">'m'</span><span class="s1">, </span><span class="s6">'r'</span><span class="s1">};</span></p>
+<p class="p4"><span class="s1"></span><br></p>
+<p class="p6"><span class="s3">figure(</span><span class="s1">'Name'</span><span class="s3">, </span><span class="s1">'L2 — Sensitivity: m'</span><span class="s3">, </span><span class="s1">'Position'</span><span class="s3">, [100 100 900 500]);</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">on</span><span class="s1">;</span></p>
+<p class="p5"><span class="s5">for</span><span class="s1"> i = 1:length(m_vals)</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>mi <span class="Apple-converted-space">  </span>= m_vals(i);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>wni<span class="Apple-converted-space">  </span>= sqrt(k/mi);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>zi <span class="Apple-converted-space">  </span>= c/(2*sqrt(k*mi));</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">if</span><span class="s1"> zi &lt; 1</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>wdi = wni*sqrt(1-zi^2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Ai<span class="Apple-converted-space">  </span>= x0;</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Bi<span class="Apple-converted-space">  </span>= (v0 + zi*wni*x0)/wdi;</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= exp(-zi*wni*t).*(Ai*cos(wdi*t)+Bi*sin(wdi*t));</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">elseif</span><span class="s1"> abs(zi-1) &lt; 0.01</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= (x0 + (v0+wni*x0)*t).*exp(-wni*t);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">else</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>r1<span class="Apple-converted-space">  </span>= -zi*wni + wni*sqrt(zi^2-1);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>r2<span class="Apple-converted-space">  </span>= -zi*wni - wni*sqrt(zi^2-1);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Ai<span class="Apple-converted-space">  </span>= (v0 - r2*x0)/(r1-r2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>Bi<span class="Apple-converted-space">  </span>= (r1*x0 - v0)/(r1-r2);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>xi<span class="Apple-converted-space">  </span>= Ai*exp(r1*t) + Bi*exp(r2*t);</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s5">end</span></p>
+<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span>plot(t, xi*100, colors_m{i}, </span><span class="s6">'LineWidth'</span><span class="s1">, 1.8, </span><span class="s6">'DisplayName'</span><span class="s1">, m_labels{i});</span></p>
+<p class="p8"><span class="s1">end</span></p>
+<p class="p5"><span class="s1">hold </span><span class="s6">off</span><span class="s1">;</span></p>
+<p class="p6"><span class="s3">yline(0,</span><span class="s1">'k--'</span><span class="s3">,</span><span class="s1">'LineWidth'</span><span class="s3">,0.8,</span><span class="s1">'Alpha'</span><span class="s3">,0.4);</span></p>
+<p class="p6"><span class="s3">xlabel(</span><span class="s1">'Time (s)'</span><span class="s3">); ylabel(</span><span class="s1">'Displacement (cm)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">title(</span><span class="s1">'Parameter Sensitivity — Sprung Mass m<span class="Apple-converted-space">  </span>(k=15000, c=2000)'</span><span class="s3">);</span></p>
+<p class="p6"><span class="s3">legend(</span><span class="s1">'Location'</span><span class="s3">,</span><span class="s1">'northeast'</span><span class="s3">); grid </span><span class="s1">on</span><span class="s3">;</span></p>
+<p class="p9"><span class="s7">set(gca,</span><span class="s8">'FontSize'</span><span class="s7">,11);</span></p>
+<p class="p10"><span class="s1"><i><br>
+</i><a href="https://www.mathworks.com/products/matlab/"><span class="s9"><i>Published with MATLAB® R2024b</i></span></a><i><span class="Apple-converted-space"> </span></i></span></p>
+</body>
+</html>
